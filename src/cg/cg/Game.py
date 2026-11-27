@@ -41,6 +41,7 @@ class Game(Node):
         self.win_handled = False
         
         self.reset_requested = False
+        self.reset_complete = threading.Event()
         self.state_lock = threading.Lock()
 
     def handle_reset_request(self, request, response):
@@ -66,13 +67,19 @@ class Game(Node):
                     return response
 
             self.reset_requested = True
-            response.success = True
+            self.reset_complete.clear()
             response.loaded_map_name = os.path.basename(self.map_path)
+        # Pygame objects must be rebuilt on the UI thread in update(). Acknowledge
+        # only when the board is ready, so the next sensor sample is from this map.
+        response.success = self.reset_complete.wait(timeout=5.0)
+        if not response.success:
+            self.get_logger().error('Timed out waiting for the game loop to apply reset.')
         return response
 
     def publish_sensor_data(self):
         msg = RobotSensors()
-        surroundings = self.robot.check_surroundings()
+        with self.state_lock:
+            surroundings = self.robot.check_surroundings()
         msg.up = surroundings['up']
         msg.down = surroundings['down']
         msg.left = surroundings['left']
@@ -93,18 +100,24 @@ class Game(Node):
                 self.win = False
                 self.win_handled = False
                 self.reset_requested = False
+                self.reset_complete.set()
 
         self.handle_input()
         if not self.win:
             self.maze.draw()
 
     def handle_map_request(self, request, response):
-        occ_grid = self.maze.get_occupancy_grid()
-        response.occupancy_grid_flattened = flatten(occ_grid)
-        response.occupancy_grid_shape = len(occ_grid), len(occ_grid[0])
+        with self.state_lock:
+            occ_grid = self.maze.get_occupancy_grid()
+            response.occupancy_grid_flattened = flatten(occ_grid)
+            response.occupancy_grid_shape = len(occ_grid), len(occ_grid[0])
         return response
 
     def handle_move_cmd(self, request, response):
+        with self.state_lock:
+            return self._move_cmd_locked(request, response)
+
+    def _move_cmd_locked(self, request, response):
         if self.win:
             self.get_logger().warn('Game has already been won, ignoring move command.')
             response.success = False
@@ -137,14 +150,16 @@ class Game(Node):
                     direction = 'right'
                 else:
                     return
-                target_pos = find(self.maze.get_occupancy_grid(), 't')
-                success = self.robot.move(direction)
-                if target_pos == self.robot.pos:
-                    self.win = True
-                    self.maze.win()
+                with self.state_lock:
+                    if not self.win:
+                        target_pos = find(self.maze.get_occupancy_grid(), 't')
+                        self.robot.move(direction)
+                        if target_pos == self.robot.pos:
+                            self.win = True
         
     def run(self):
         pygame.init()
+        clock = pygame.time.Clock()
         self.running = True
         while self.running and rclpy.ok():
             self.update()
@@ -153,5 +168,8 @@ class Game(Node):
             if self.win and not self.win_handled:
                 self.win_handled = True
                 self.maze.win()
+
+            # Keep an idle virtual desktop from continuously saturating the CPU.
+            clock.tick(60)
 
         pygame.quit()

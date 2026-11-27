@@ -21,6 +21,8 @@ class Robot:
         return surroundings
 
     def move(self, direction):
+        if direction not in ('left', 'right', 'down', 'up'):
+            return False
         new_row, new_col = self.pos
         if direction == 'left':
             new_col -= 1

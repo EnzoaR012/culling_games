@@ -1,0 +1,15 @@
+.git
+.agents
+.codex
+.aws
+.env
+.venv
+venv
+build
+install
+log
+tmp
+artifacts
+**/__pycache__
+**/*.pyc
+**/*.egg-info

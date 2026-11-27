@@ -1,0 +1,25 @@
+{
+  "validated_on": "2026-11-27",
+  "environment": "Ubuntu 24.04, ROS 2 Jazzy, Docker; real ROS services and sensor topic, Pygame displayed through noVNC",
+  "unit_tests_passed_in_image": 14,
+  "results": [
+    {
+      "map": "1.csv",
+      "part1_steps": 102,
+      "part2_steps": 102,
+      "exploration_steps": 780,
+      "same_route": true,
+      "same_minimum_steps": true,
+      "reference_route_fully_known": true
+    },
+    {
+      "map": "test.csv",
+      "part1_steps": 25,
+      "part2_steps": 25,
+      "exploration_steps": 1454,
+      "same_route": true,
+      "same_minimum_steps": true,
+      "reference_route_fully_known": true
+    }
+  ]
+}

@@ -2,6 +2,8 @@ install
 log
 src/cg/cg/__pycache__/__init__.cpython-312.pyc
 # Byte-compiled / optimized / DLL files
+tmp/
+artifacts/ros/
 __pycache__/
 *.py[cod]
 *$py.class

@@ -55,6 +55,9 @@ class Maze:
 
     def get_cell(self, pos):
         x, y = pos
+        if not (0 <= x < len(self.occupancy_grid)
+                and 0 <= y < len(self.occupancy_grid[x])):
+            return 'b'
         return self.occupancy_grid[x][y]
 
     def get_occupancy_grid(self):

@@ -1,0 +1,116 @@
+{
+  "environment": "offline adapter using cg.Robot; NOT a ROS integration test",
+  "maps_validated": 11,
+  "results": [
+    {
+      "map": "1.csv",
+      "part1_steps": 102,
+      "part2_steps": 102,
+      "exploration_steps": 780,
+      "visited_cells": 391,
+      "same_route": true,
+      "same_minimum_steps": true,
+      "reference_route_fully_known": true
+    },
+    {
+      "map": "10.csv",
+      "part1_steps": 48,
+      "part2_steps": 48,
+      "exploration_steps": 780,
+      "visited_cells": 391,
+      "same_route": true,
+      "same_minimum_steps": true,
+      "reference_route_fully_known": true
+    },
+    {
+      "map": "2.csv",
+      "part1_steps": 102,
+      "part2_steps": 102,
+      "exploration_steps": 780,
+      "visited_cells": 391,
+      "same_route": true,
+      "same_minimum_steps": true,
+      "reference_route_fully_known": true
+    },
+    {
+      "map": "3.csv",
+      "part1_steps": 192,
+      "part2_steps": 192,
+      "exploration_steps": 780,
+      "visited_cells": 391,
+      "same_route": true,
+      "same_minimum_steps": true,
+      "reference_route_fully_known": true
+    },
+    {
+      "map": "4.csv",
+      "part1_steps": 114,
+      "part2_steps": 114,
+      "exploration_steps": 780,
+      "visited_cells": 391,
+      "same_route": true,
+      "same_minimum_steps": true,
+      "reference_route_fully_known": true
+    },
+    {
+      "map": "5.csv",
+      "part1_steps": 204,
+      "part2_steps": 204,
+      "exploration_steps": 780,
+      "visited_cells": 391,
+      "same_route": true,
+      "same_minimum_steps": true,
+      "reference_route_fully_known": true
+    },
+    {
+      "map": "6.csv",
+      "part1_steps": 110,
+      "part2_steps": 110,
+      "exploration_steps": 780,
+      "visited_cells": 391,
+      "same_route": true,
+      "same_minimum_steps": true,
+      "reference_route_fully_known": true
+    },
+    {
+      "map": "7.csv",
+      "part1_steps": 96,
+      "part2_steps": 96,
+      "exploration_steps": 780,
+      "visited_cells": 391,
+      "same_route": true,
+      "same_minimum_steps": true,
+      "reference_route_fully_known": true
+    },
+    {
+      "map": "8.csv",
+      "part1_steps": 164,
+      "part2_steps": 164,
+      "exploration_steps": 780,
+      "visited_cells": 391,
+      "same_route": true,
+      "same_minimum_steps": true,
+      "reference_route_fully_known": true
+    },
+    {
+      "map": "9.csv",
+      "part1_steps": 190,
+      "part2_steps": 190,
+      "exploration_steps": 780,
+      "visited_cells": 391,
+      "same_route": true,
+      "same_minimum_steps": true,
+      "reference_route_fully_known": true
+    },
+    {
+      "map": "test.csv",
+      "part1_steps": 25,
+      "part2_steps": 25,
+      "exploration_steps": 1454,
+      "visited_cells": 728,
+      "same_route": true,
+      "same_minimum_steps": true,
+      "reference_route_fully_known": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+map,part1_steps,part2_steps,exploration_steps,visited_cells,same_route,same_minimum_steps,reference_route_fully_known
+1.csv,102,102,780,391,True,True,True
+10.csv,48,48,780,391,True,True,True
+2.csv,102,102,780,391,True,True,True
+3.csv,192,192,780,391,True,True,True
+4.csv,114,114,780,391,True,True,True
+5.csv,204,204,780,391,True,True,True
+6.csv,110,110,780,391,True,True,True
+7.csv,96,96,780,391,True,True,True
+8.csv,164,164,780,391,True,True,True
+9.csv,190,190,780,391,True,True,True
+test.csv,25,25,1454,728,True,True,True

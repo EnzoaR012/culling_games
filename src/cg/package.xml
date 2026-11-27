@@ -7,8 +7,11 @@
   <maintainer email="rodrigo.nicola0@gmail.com">rnicola</maintainer>
   <license>MIT</license>
 
+  <buildtool_depend>ament_python</buildtool_depend>
   <exec_depend>rclpy</exec_depend>
   <exec_depend>cg_interfaces</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>python3-pygame</exec_depend>
 
   <build_depend>rclpy</build_depend>
   <build_depend>cg_interfaces</build_depend>

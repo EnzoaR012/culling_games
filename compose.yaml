@@ -1,0 +1,20 @@
+name: culling-games
+
+services:
+  simulator:
+    image: culling-games:jazzy
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:6080:6080"
+    environment:
+      CG_MAP: "${CG_MAP:-1.csv}"
+    volumes:
+      - ./artifacts/ros:/workspace/artifacts/ros
+    healthcheck:
+      test: ["CMD", "with-ros", "python3", "/workspace/docker/check_ready.py"]
+      interval: 5s
+      timeout: 10s
+      retries: 6
+      start_period: 15s
+    stop_grace_period: 15s

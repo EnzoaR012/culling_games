@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>cg_navigation</name>
+  <version>1.0.0</version>
+  <description>Navegacao por BFS e mapeamento por sensores no Culling Games.</description>
+  <maintainer email="enzo.rezende@sou.inteli.edu.br">Enzo</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>cg_interfaces</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>
